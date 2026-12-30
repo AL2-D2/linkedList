@@ -88,4 +88,10 @@ export class LinkedList {
 
         return lastNode.data;
     }
+
+    append(value) {
+        const node = new Node(value);
+        const lastNode = this.tail();
+        lastNode.next = node;
+    }
 }

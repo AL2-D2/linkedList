@@ -270,3 +270,23 @@ describe("pop", () => {
         expect(actual).toBe(expected);
     });
 });
+
+describe("append / prepend", () => {
+    test("appends", () => {
+        const node1 = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+
+        node1.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node1);
+        list.append("im the last one now.");
+        const actual = list.tail().data;
+        const expected = "im the last one now.";
+
+        expect(actual).toBe(expected);
+    });
+});
