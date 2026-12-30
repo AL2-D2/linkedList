@@ -87,7 +87,7 @@ test("returns the node at given index", () => {
 
     const list = new LinkedList(node);
 
-    const actual = list.at(2);
+    const actual = list.at(2).data;
     const expected = 4;
 
     expect(actual).toBe(expected);

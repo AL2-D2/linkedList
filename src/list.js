@@ -35,6 +35,6 @@ export class LinkedList {
                 currentNode = currentNode.next;
             }
         }
-        return currentNode.data;
+        return currentNode;
     }
 }
