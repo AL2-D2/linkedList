@@ -94,4 +94,11 @@ export class LinkedList {
         const lastNode = this.tail();
         lastNode.next = node;
     }
+
+    prepend(value) {
+        const node = new Node(value);
+        const exFirstNode = this.head;
+        this.head = node;
+        node.next = exFirstNode;
+    }
 }
