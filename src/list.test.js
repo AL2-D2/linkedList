@@ -347,10 +347,10 @@ describe("insertAt", () => {
         node2.next = node3;
         node3.next = node4;
 
-        const list = new LinkedList();
+        const list = new LinkedList(node1);
 
 
-        expect(() => { list.insertAt(1, 52, 12, 42) }).toThrow(RangeError);
+        expect(() => { list.insertAt(6, 52, 12, 42) }).toThrow(RangeError);
     });
 
     test("inserts given elements in given index", () => {
@@ -371,3 +371,40 @@ describe("insertAt", () => {
         expect(actual).toBe(expected);
     });
 });
+
+describe("removeAt", () => {
+    test("throws RangeError when index is out of bounds", () => {
+        const node1 = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+
+        node1.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node1);
+
+
+        expect(() => { list.removeAt(-1) }).toThrow(RangeError);
+    });
+
+    test("removes element at the given", () => {
+        const node1 = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+
+        node1.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node1);
+        list.insertAt(1, 53, 23, 123);
+        list.removeAt(3);
+        const actual = list.toString();
+        const expected = "( 53 ) -> ( 53 ) -> ( 23 ) -> ( 7 ) -> ( 4 ) -> ( 14 ) -> null";
+
+        expect(actual).toBe(expected);
+    });
+})

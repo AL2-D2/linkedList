@@ -137,4 +137,15 @@ export class LinkedList {
             this.tail().next = exitIndexNode;
         }
     }
+
+    removeAt(index) {
+        if (index < 0 || index > this.findIndex(this.tail())) {
+            throw new RangeError();
+        }
+
+        const removedNode = this.at(index);
+        const beforeRemovedNode = this.at(this.findIndex(removedNode) - 1);
+
+        beforeRemovedNode.next = removedNode.next;
+    }
 }
