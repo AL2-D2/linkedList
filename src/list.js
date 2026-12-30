@@ -92,7 +92,12 @@ export class LinkedList {
     append(value) {
         const node = new Node(value);
         const lastNode = this.tail();
-        lastNode.next = node;
+        if (lastNode) {
+            lastNode.next = node;
+        }
+        else {
+            this.head = node;
+        }
     }
 
     prepend(value) {
