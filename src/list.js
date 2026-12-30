@@ -1,14 +1,15 @@
 export class LinkedList {
-    constructor(head = null) {
+    constructor(head = undefined) {
         this.head = head;
+    }
+
+    first() {
+        return this.head;
     }
 
     tail() {
         let lastNode = this.head;
-        if (lastNode === null) {
-            return;
-        }
-        else {
+        if (lastNode) {
             while (lastNode.next) {
                 lastNode = lastNode.next;
             }
