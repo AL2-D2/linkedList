@@ -57,6 +57,13 @@ export class LinkedList {
                 currentNode = currentNode.next;
             }
             return index;
-        }        
+        }
+    }
+
+    contains(value) {
+        if (this.findIndex(value) !== -1) {
+            return true;
+        }
+        return false;
     }
 }

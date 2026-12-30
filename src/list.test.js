@@ -132,3 +132,42 @@ describe("index finding", () => {
         expect(actual).toBe(expected);
     });
 });
+
+describe("contain checks", () => {
+    test("returns true if contains the node", () => {
+        const node = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+
+        node.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node);
+
+        const actual = list.contains(node3);
+        const expected = true;
+
+        expect(actual).toBe(expected);
+    });
+
+    test("returns false if contains the node", () => {
+        const node = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+        const node5 = new Node(243);
+
+        node.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node);
+
+        const actual = list.contains(node5);
+        const expected = false;
+
+        expect(actual).toBe(expected);
+    });
+})
