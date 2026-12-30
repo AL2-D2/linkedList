@@ -118,4 +118,23 @@ export class LinkedList {
         finalString += "null";
         return finalString;
     }
+
+    insertAt(index, ...values) {
+        if (index < 0 || index > this.findIndex(this.tail())) {
+            throw new RangeError();
+        }
+
+        if (index !== 0) {
+            const exitIndexNode = this.at(index);
+            let entranceIndexNode = this.at(this.findIndex(exitIndexNode) - 1);
+
+            for (let i = 0; i < values.length; i++) {
+                const node = new Node(values[i]);
+                entranceIndexNode.next = node;
+                entranceIndexNode = node;
+            }
+
+            this.tail().next = exitIndexNode;
+        }
+    }
 }
