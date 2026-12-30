@@ -68,7 +68,6 @@ export class LinkedList {
     }
 
     shift() {
-
         if (!this.head) {
             return;
         }
@@ -76,5 +75,17 @@ export class LinkedList {
         let removedNode = this.head;
         this.head = this.head.next;
         return removedNode.data;
+    }
+
+    pop() {
+        if (!this.head) {
+            return;
+        }
+
+        const lastNode = this.tail();
+        const secondLastNode = this.at(this.findIndex(lastNode) - 1);
+        secondLastNode.next = null;
+
+        return lastNode.data;
     }
 }
