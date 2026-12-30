@@ -27,4 +27,14 @@ export class LinkedList {
         }
         return size;
     }
+
+    at(index) {
+        let currentNode = this.head;
+        if (currentNode) {
+            for (let i = 0; i < index; i++) {
+                currentNode = currentNode.next;
+            }
+        }
+        return currentNode.data;
+    }
 }

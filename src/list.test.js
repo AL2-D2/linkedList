@@ -74,3 +74,21 @@ test("returns the size of a list", () => {
 
     expect(actual).toBe(expected);
 });
+
+test("returns the node at given index", () => {
+    const node = new Node(53);
+    const node2 = new Node(7);
+    const node3 = new Node(4);
+    const node4 = new Node(14);
+
+    node.next = node2;
+    node2.next = node3;
+    node3.next = node4;
+
+    const list = new LinkedList(node);
+
+    const actual = list.at(2);
+    const expected = 4;
+
+    expect(actual).toBe(expected);
+});
