@@ -92,3 +92,43 @@ test("returns the node at given index", () => {
 
     expect(actual).toBe(expected);
 });
+
+describe("index finding", () => {
+
+    test("finds index of a value", () => {
+        const node = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+
+        node.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node);
+
+        const actual = list.findIndex(node3);
+        const expected = 2;
+
+        expect(actual).toBe(expected);
+    });
+
+    test("returns -1 if node is not available in the list", () => {
+        const node = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+        const node5 = new Node(142);
+
+        node.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node);
+
+        const actual = list.findIndex(node5);
+        const expected = -1;
+
+        expect(actual).toBe(expected);
+    });
+});

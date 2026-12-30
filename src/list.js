@@ -1,3 +1,4 @@
+import { Node } from "./node.js";
 export class LinkedList {
     constructor(head = undefined) {
         this.head = head;
@@ -36,5 +37,26 @@ export class LinkedList {
             }
         }
         return currentNode;
+    }
+
+    findIndex(value) {
+        let index = 0;
+        let currentNode = this.head;
+
+        if (!(value instanceof Node)) {
+            return -1;
+        }
+
+        if (currentNode) {
+            while (currentNode !== value) {
+                index++;
+
+                if (currentNode.next === null) {
+                    return -1;
+                }
+                currentNode = currentNode.next;
+            }
+            return index;
+        }        
     }
 }
