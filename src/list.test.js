@@ -170,4 +170,54 @@ describe("contain checks", () => {
 
         expect(actual).toBe(expected);
     });
-})
+});
+
+describe("shift", () => {
+    test("removes the first element", () => {
+        const node = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+        const node5 = new Node(243);
+
+        node.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+        node4.next = node5;
+
+        const list = new LinkedList(node);
+        list.shift();
+        const actual = list.head;
+        const expected = node2;
+
+        expect(actual).toBe(expected);
+    });
+
+    test("returns undefined if list is empty", () => {
+        const list = new LinkedList();
+        const actual = list.shift();
+        const expected = undefined;
+
+        expect(actual).toBe(expected);
+    });
+
+    test("returns the data of the removed element when removed", () => {
+        const node = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+        const node5 = new Node(243);
+
+        node.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+        node4.next = node5;
+
+        const list = new LinkedList(node);
+
+        const actual = list.shift();
+        const expected = node.data;
+
+        expect(actual).toBe(expected);
+    });
+});

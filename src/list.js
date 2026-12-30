@@ -66,4 +66,15 @@ export class LinkedList {
         }
         return false;
     }
+
+    shift() {
+
+        if (!this.head) {
+            return;
+        }
+
+        let removedNode = this.head;
+        this.head = this.head.next;
+        return removedNode.data;
+    }
 }
