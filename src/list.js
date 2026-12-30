@@ -101,4 +101,21 @@ export class LinkedList {
         this.head = node;
         node.next = exFirstNode;
     }
+
+    toString() {
+        let currentNode = this.head;
+        if (!this.head) {
+            return "";
+        }
+        let finalString = "";
+
+        while (currentNode !== null) {
+            const stringData = currentNode.data.toString();
+            finalString += `( ${stringData} ) -> `
+            currentNode = currentNode.next;
+        }
+
+        finalString += "null";
+        return finalString;
+    }
 }

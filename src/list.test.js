@@ -308,3 +308,30 @@ describe("append / prepend", () => {
         expect(actual).toBe(expected);
     });
 });
+
+describe("toString", () => {
+    test("returns empty string when list is empty", () => {
+        const list = new LinkedList();
+        const actual = list.toString();
+        const expected = "";
+
+        expect(actual).toBe(expected);
+    });
+
+    test("makes list elements string", () => {
+        const node1 = new Node(53);
+        const node2 = new Node(7);
+        const node3 = new Node(4);
+        const node4 = new Node(14);
+
+        node1.next = node2;
+        node2.next = node3;
+        node3.next = node4;
+
+        const list = new LinkedList(node1);
+        const actual = list.toString();
+        const expected = "( 53 ) -> ( 7 ) -> ( 4 ) -> ( 14 ) -> null";
+
+        expect(actual).toBe(expected);
+    });
+});
