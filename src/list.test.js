@@ -21,7 +21,7 @@ describe("last value", () => {
 
         expect(actual).toBe(expected);
     });
-})
+});
 
 describe("first value", () => {
     test("return first value of the list (empty)", () => {
@@ -51,4 +51,26 @@ describe("first value", () => {
 
         expect(actual).toBe(expected);
     });
-})
+});
+
+test("returns the size of a list", () => {
+    const node1 = new Node(53);
+    const node2 = new Node(7);
+    const node3 = new Node(4);
+    const node4 = new Node(14);
+    const node5 = new Node(1423);
+    const node6 = new Node(135);
+
+    node1.next = node2;
+    node2.next = node3;
+    node3.next = node4;
+    node4.next = node5;
+    node5.next = node6;
+
+    const list = new LinkedList(node1);
+
+    const actual = list.size();
+    const expected = 6;
+
+    expect(actual).toBe(expected);
+});

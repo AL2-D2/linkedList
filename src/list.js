@@ -16,4 +16,15 @@ export class LinkedList {
         }
         return lastNode;
     }
+
+    size() {
+        let size = 0;
+        let lastNode = this.head;
+
+        while (lastNode) {
+            size++;
+            lastNode = lastNode.next;
+        }
+        return size;
+    }
 }
